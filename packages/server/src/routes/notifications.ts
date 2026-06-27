@@ -15,7 +15,7 @@ router.get('/preview', (c) => {
 router.post('/send-now', async (c) => {
   const payload = getNotificationPayload();
   if (payload.questions.length === 0) {
-    return c.json({ ok: false, error: 'No questions to send' }, 400);
+    return c.json({ ok: false, error: 'No questions to send — add some questions first.' });
   }
   const result = await sendNotification(payload);
   return c.json(result, result.ok ? 200 : 500);

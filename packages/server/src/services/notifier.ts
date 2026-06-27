@@ -32,7 +32,9 @@ export async function sendNotification(payload: NotificationPayload): Promise<{ 
     'Open: http://localhost:5173',
   ].join('\n');
 
-  const title = `DearDiary — ${payload.questions.length} question${payload.questions.length !== 1 ? 's' : ''} to review`;
+  const titleRaw = `DearDiary - ${payload.questions.length} question${payload.questions.length !== 1 ? 's' : ''} to review`;
+  // HTTP headers must be Latin-1; replace any char above U+00FF
+  const title = titleRaw.replace(/[^\x00-\xFF]/g, '?');
 
   let status: 'success' | 'failed' = 'success';
   let errorMsg: string | null = null;

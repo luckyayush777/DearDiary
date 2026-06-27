@@ -33,7 +33,10 @@
       "Bash(npm run *)",
       "Bash(git -C /Users/ayushkumar/ayush.dev/DearDiary add packages/client/package.json packages/client/src/App.tsx packages/client/src/components/layout/Sidebar.tsx packages/client/src/lib/api.ts packages/client/src/lib/types.ts packages/client/src/pages/QuestionsList.tsx packages/client/src/pages/VisualiserPage.tsx packages/client/src/features/ packages/client/vite.config.ts packages/server/src/db/schema.ts packages/server/src/index.ts packages/server/src/routes/visualiser.ts packages/server/tsconfig.json packages/server/drizzle/0001_minor_sugar_man.sql packages/server/drizzle/meta/_journal.json packages/server/drizzle/meta/0001_snapshot.json package-lock.json)",
       "Bash(git -C /Users/ayushkumar/ayush.dev/DearDiary commit -m ' *)",
-      "Bash(kill 74314 75318)"
+      "Bash(kill 74314 75318)",
+      "Bash(curl -s http://localhost:3001/api/notifications/preview)",
+      "Bash(curl -s http://localhost:3001/api/config)",
+      "Bash(curl -s -X POST http://localhost:3001/api/notifications/send-now)"
     ]
   }
 }
