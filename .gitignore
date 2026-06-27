@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Database
+data/
+
+# Build output
+packages/client/dist/
+packages/server/dist/
+
+# Environment
+.env
+.env.local
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+
+# Logs
+*.log
