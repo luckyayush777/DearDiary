@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:5174/api/stats/overview)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s http://localhost:5174/api/dsa/questions)",
+      "Bash(python3 -c \"import sys,json; qs=json.load\\(sys.stdin\\); [print\\(f'{q[\\\\\"id\\\\\"]}: {q[\\\\\"title\\\\\"]} \\({q[\\\\\"topic\\\\\"]}, {q[\\\\\"difficulty\\\\\"]}\\)'\\) for q in qs]\")"
+    ]
+  }
+}
