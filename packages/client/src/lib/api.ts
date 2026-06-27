@@ -1,6 +1,6 @@
 import type {
   Question, Review, TopicStat, OverviewStat, NotificationPreview,
-  NotificationLog, Project, ProjectEntry, Note, Config,
+  NotificationLog, Project, ProjectEntry, Note, Config, Visualisation,
 } from './types.js';
 
 const BASE = '/api';
@@ -90,5 +90,20 @@ export const api = {
   config: {
     get: () => get<Config>('/config'),
     update: (body: Partial<Config>) => patch<Config>('/config', body),
+  },
+
+  visualiser: {
+    list: (params?: { question_id?: number }) => {
+      const qs = params ? '?' + new URLSearchParams(
+        Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)]))
+      ) : '';
+      return get<Visualisation[]>(`/visualiser${qs}`);
+    },
+    get: (id: number) => get<Visualisation>(`/visualiser/${id}`),
+    create: (body: { title: string; tree_json: string; question_id?: number | null }) =>
+      post<Visualisation>('/visualiser', body),
+    update: (id: number, body: { title?: string; tree_json?: string; question_id?: number | null }) =>
+      put<Visualisation>(`/visualiser/${id}`, body),
+    delete: (id: number) => del<{ ok: boolean }>(`/visualiser/${id}`),
   },
 };

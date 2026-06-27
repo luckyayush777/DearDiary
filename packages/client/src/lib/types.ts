@@ -90,3 +90,12 @@ export interface NotificationLog {
 }
 
 export type Config = Record<string, string>;
+
+export interface Visualisation {
+  id: number;
+  title: string;
+  tree_json: string;
+  question_id: number | null;
+  created_at: number;
+  updated_at: number;
+}

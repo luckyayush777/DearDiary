@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import Badge from '../components/ui/Badge.js';
 import QuestionForm from '../components/dsa/QuestionForm.js';
@@ -13,6 +14,7 @@ function fmtDate(ts: number | null | undefined) {
 
 export default function QuestionsList() {
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const [diffFilter, setDiffFilter] = useState('');
@@ -26,6 +28,13 @@ export default function QuestionsList() {
   });
 
   const { data: topics = [] } = useQuery({ queryKey: ['topics'], queryFn: api.dsa.topics });
+
+  const { data: visualisations = [] } = useQuery({
+    queryKey: ['visualiser'],
+    queryFn: () => api.visualiser.list(),
+    staleTime: 30_000,
+  });
+  const visualisedQuestionIds = new Set(visualisations.map(v => v.question_id).filter(Boolean));
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => api.dsa.deleteQuestion(id),
@@ -91,7 +100,7 @@ export default function QuestionsList() {
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                {['Title', 'Topic', 'Difficulty', 'Last Reviewed', 'Last Outcome', 'Reviews', 'Actions'].map((h) => (
+                {['Title', 'Topic', 'Difficulty', 'Last Reviewed', 'Last Outcome', 'Reviews', '', 'Actions'].map((h) => (
                   <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wide">{h}</th>
                 ))}
               </tr>
@@ -112,8 +121,20 @@ export default function QuestionsList() {
                   </td>
                   <td className="px-4 py-3 text-gray-500">{q.total_reviews ?? 0}</td>
                   <td className="px-4 py-3">
+                    {visualisedQuestionIds.has(q.id) && (
+                      <span title="Has visualisation" className="text-green-600 text-xs font-medium">🌳</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
                     <div className="flex gap-2">
                       <button onClick={() => setReviewing(q)} className="text-xs text-indigo-600 hover:underline">Review</button>
+                      <button
+                        onClick={() => navigate(`/visualiser?question=${q.id}`)}
+                        className="text-xs text-emerald-600 hover:underline"
+                        title="Open DP Visualiser for this question"
+                      >
+                        Visualise
+                      </button>
                       <button onClick={() => setEditing(q)} className="text-xs text-gray-500 hover:underline">Edit</button>
                       <button onClick={() => setDeleteId(q.id)} className="text-xs text-red-500 hover:underline">Delete</button>
                     </div>

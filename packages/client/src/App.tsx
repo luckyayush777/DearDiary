@@ -5,6 +5,7 @@ import QuestionsList from './pages/QuestionsList.js';
 import ProjectsPage from './pages/ProjectsPage.js';
 import NotesPage from './pages/NotesPage.js';
 import SettingsPage from './pages/SettingsPage.js';
+import VisualiserPage from './pages/VisualiserPage.js';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/notes" element={<NotesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/visualiser" element={<VisualiserPage />} />
         </Routes>
       </main>
     </div>

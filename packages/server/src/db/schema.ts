@@ -62,3 +62,12 @@ export const config = sqliteTable('config', {
   key: text('key').primaryKey(),
   value: text('value').notNull(),
 });
+
+export const visualisations = sqliteTable('visualisations', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  title: text('title').notNull().default('Untitled'),
+  tree_json: text('tree_json').notNull(),
+  question_id: integer('question_id').references(() => dsaQuestions.id),
+  created_at: integer('created_at').notNull().default(sql`(unixepoch())`),
+  updated_at: integer('updated_at').notNull().default(sql`(unixepoch())`),
+});

@@ -1,0 +1,42 @@
+.visualiser-root {
+  font-family: monospace;
+}
+
+.visualiser-root *,
+.visualiser-root *::before,
+.visualiser-root *::after {
+  box-sizing: border-box;
+}
+
+.visualiser-root input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #555;
+  outline: none;
+  cursor: pointer;
+}
+
+.visualiser-root input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #60a5fa;
+  cursor: pointer;
+}
+
+.visualiser-root input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #60a5fa;
+  cursor: pointer;
+  border: none;
+}
+
+.visualiser-root canvas {
+  display: block;
+}

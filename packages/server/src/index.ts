@@ -10,6 +10,7 @@ import noteRoutes from './routes/notes.js';
 import statsRoutes from './routes/stats.js';
 import notificationRoutes from './routes/notifications.js';
 import configRoutes from './routes/config.js';
+import visualiserRoutes from './routes/visualiser.js';
 
 runMigrations();
 
@@ -27,6 +28,7 @@ app.route('/api/notes', noteRoutes);
 app.route('/api/stats', statsRoutes);
 app.route('/api/notifications', notificationRoutes);
 app.route('/api/config', configRoutes);
+app.route('/api/visualiser', visualiserRoutes);
 
 // Serve built client in production
 app.use('/*', serveStatic({ root: '../client/dist' }));

@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 const links = [
   { to: '/dsa', label: 'DSA Dashboard', icon: '🧠' },
   { to: '/dsa/questions', label: 'Questions', icon: '📋' },
+  { to: '/visualiser', label: 'DP Visualiser', icon: '🌳' },
   { to: '/projects', label: 'Projects', icon: '🛠️' },
   { to: '/notes', label: 'Notes', icon: '📝' },
   { to: '/settings', label: 'Settings', icon: '⚙️' },
